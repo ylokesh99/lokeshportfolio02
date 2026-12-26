@@ -272,6 +272,7 @@ h3 {
 .hero {
     position: relative;
     min-height: 100svh;
+    max-height: 1200px;
     display: flex;
     align-items: center;
     padding: 7rem var(--gutter) 4rem;
@@ -327,7 +328,7 @@ h3 {
     position: absolute;
     right: 0;
     top: -2rem;
-    display: none;
+    display: block;
 }
 
 .mark-ring {
@@ -383,6 +384,13 @@ h3 {
     font-weight: 700;
     font-size: 1rem;
     animation: spin-reverse 22s linear infinite;
+    overflow: hidden;
+}
+
+.mark-core img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
 }
 
 @keyframes spin {
@@ -635,7 +643,25 @@ h3 {
     width: 100%;
     height: 100%;
     border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.pdf-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
     display: block;
+    background: var(--white);
+}
+
+.pdf-open-btn {
+    font-size: 0.85rem;
 }
 
 .pdf-fallback {
@@ -750,10 +776,12 @@ h3 {
     display: block;
 }
 
+
 /* Animate the inner trigger, not the tile itself — animating the tile
    (which also contains the fixed-position lightbox) creates a CSS
    "transform" containing block, trapping the lightbox inside the tile
    instead of letting it cover the full viewport. */
+
 .showmore-toggle:checked~.gallery-grid .gallery-tile.extra .gallery-trigger {
     animation: reveal-up 0.5s var(--ease) both;
 }
@@ -762,6 +790,11 @@ h3 {
     display: block;
     width: 100%;
     height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
     cursor: pointer;
 }
 
@@ -819,11 +852,7 @@ h3 {
 }
 
 
-/* ---------- GALLERY LIGHTBOX (CSS-only, shows image at its original scale) ---------- */
-
-.lightbox-toggle {
-    position: absolute;
-}
+/* ---------- GALLERY LIGHTBOX (shows image at its original scale) ---------- */
 
 .lightbox {
     position: fixed;
@@ -836,10 +865,10 @@ h3 {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.4s var(--ease), visibility 0.4s var(--ease);
+    transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
 }
 
-.lightbox-toggle:checked~.lightbox {
+.lightbox.is-open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -860,12 +889,6 @@ h3 {
     display: flex;
     align-items: center;
     justify-content: center;
-    transform: translateY(24px) scale(0.98);
-    transition: transform 0.4s var(--ease);
-}
-
-.lightbox-toggle:checked~.lightbox .lightbox-panel {
-    transform: translateY(0) scale(1);
 }
 
 .lightbox-img {
@@ -879,6 +902,10 @@ h3 {
     display: block;
     border-radius: 2px;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    /* Suppress browser-native long-press callout / context menu on mobile */
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .lightbox-close {
@@ -891,9 +918,12 @@ h3 {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
+    border: none;
     background: var(--white);
     color: var(--black);
     border-radius: 50%;
+    font-family: inherit;
     font-size: 1.1rem;
     line-height: 1;
     cursor: pointer;
@@ -918,16 +948,18 @@ h3 {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.1);
     color: var(--white);
+    font-family: inherit;
     font-size: 1.05rem;
     line-height: 1;
     cursor: pointer;
     border: 1px solid rgba(255, 255, 255, 0.25);
     backdrop-filter: blur(4px);
     opacity: 0;
-    transform: translateY(-50%) scale(0.7);
+    transform: translateY(-50%);
     transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.25s var(--ease), border-color 0.3s var(--ease);
 }
 
@@ -939,20 +971,8 @@ h3 {
     right: clamp(0.75rem, 3vw, 2.5rem);
 }
 
-.lightbox-toggle:checked~.lightbox .lightbox-nav {
+.lightbox.is-open .lightbox-nav {
     opacity: 1;
-    animation: nav-pop 0.45s var(--ease) both;
-}
-
-@keyframes nav-pop {
-    from {
-        opacity: 0;
-        transform: translateY(-50%) scale(0.6);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(-50%) scale(1);
-    }
 }
 
 .lightbox-nav:hover {
@@ -1481,11 +1501,8 @@ h3 {
 
 /* Large desktop refinement */
 
-@media (min-width: 1200px) {
-    .hero-mark {
-        display: block;
-    }
-}
+
+/* hero-mark now visible at all sizes */
 
 
 /* Tablet */
@@ -1610,6 +1627,18 @@ h3 {
         flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
+    }
+    .hero-mark {
+        top: 0;
+    }
+    .mark-core {
+        width: 42px;
+        height: 42px;
+    }
+    .mark-core img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
     }
 }
 
